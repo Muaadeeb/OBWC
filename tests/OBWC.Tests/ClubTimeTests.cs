@@ -45,4 +45,15 @@ public class ClubTimeTests
         Assert.True(ClubTime.IsBeforeClubToday(yesterday));
         Assert.False(ClubTime.IsBeforeClubToday(todayMorning));
     }
+
+    [Fact]
+    public void Grayed_schedule_cards_use_the_club_date_for_the_past_tag()
+    {
+        var today = ClubTime.ClubToday();
+        var lateYesterday = ClubTime.FromClubWallClock(today.AddDays(-1), new TimeSpan(23, 0, 0));
+        var startOfToday = ClubTime.FromClubWallClock(today, TimeSpan.Zero);
+        Assert.True(ClubTime.IsBeforeClubToday(lateYesterday));
+        Assert.False(ClubTime.IsBeforeClubToday(startOfToday));
+        Assert.False(ClubTime.IsBeforeClubToday(ClubTime.FromClubWallClock(today.AddDays(1), new TimeSpan(10, 0, 0))));
+    }
 }
