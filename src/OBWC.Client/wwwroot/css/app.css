@@ -66,9 +66,19 @@ h1, h2, h3, .mud-typography-h4, .mud-typography-h5, .mud-typography-h6 {
 }
 
 .terrain-stripe {
+    position: fixed;
+    top: var(--mud-appbar-height, 64px);
+    left: 0;
+    right: 0;
+    width: 100%;
     height: 8px;
+    z-index: 1250;
     background:
         linear-gradient(90deg, #4A5728 0 28%, #C9B873 28% 46%, #8B6B45 46% 70%, #2F6DB5 70% 100%);
+}
+
+.mud-main-content .page-wrap {
+    padding-top: calc(1.5rem + 8px);
 }
 
 .club-mark {
@@ -216,6 +226,47 @@ h1, h2, h3, .mud-typography-h4, .mud-typography-h5, .mud-typography-h6 {
 
 .mud-cal-cell-template .cal-chip {
     max-width: 100%;
+    height: auto;
+    min-height: 1.75rem;
+    white-space: normal;
+}
+
+.mud-calendar .mud-cal-cell-template-chip .mud-chip-content,
+.mud-cal-cell-template .cal-chip .mud-chip-content {
+    overflow: visible;
+    white-space: normal;
+    text-overflow: unset;
+    line-height: 1.3;
+}
+
+.mud-calendar .mud-cal-month-cell-title.mud-cal-month-outside {
+    color: var(--obwc-muted);
+    opacity: 1;
+    font-weight: 600;
+}
+
+.schedule-past,
+.schedule-past.mud-paper,
+.mud-paper.schedule-past {
+    background: #F3EFE3;
+    color: var(--obwc-muted);
+}
+
+html.obwc-dark .schedule-past,
+html.obwc-dark .schedule-past.mud-paper,
+html.mud-theme-dark .schedule-past,
+.mud-theme-dark .schedule-past,
+html.obwc-dark .mud-paper.schedule-past,
+html.mud-theme-dark .mud-paper.schedule-past,
+.mud-theme-dark .mud-paper.schedule-past {
+    background: #1A2114;
+    color: var(--obwc-muted);
+}
+
+.schedule-past .mud-typography,
+.schedule-past .mud-link,
+.schedule-past strong {
+    color: inherit;
 }
 
 .schedule-focus {
@@ -242,7 +293,8 @@ h1, h2, h3, .mud-typography-h4, .mud-typography-h5, .mud-typography-h6 {
     border: 8px solid var(--obwc-wood);
     outline: 1px solid var(--obwc-tan);
     padding: 1.25rem 1.5rem 1.5rem;
-    max-width: 40rem;
+    width: 100%;
+    max-width: none;
 }
 
 .broadsheet header {
@@ -276,6 +328,10 @@ h1, h2, h3, .mud-typography-h4, .mud-typography-h5, .mud-typography-h6 {
     font-size: .75rem;
     margin: 0 0 .2rem;
     color: var(--obwc-muted);
+}
+
+.broadsheet header .eyebrow {
+    color: #F7F4EC;
 }
 
 .link-grid {
