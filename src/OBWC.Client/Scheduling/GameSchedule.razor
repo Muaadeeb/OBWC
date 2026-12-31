@@ -186,7 +186,7 @@ else
                         </MudStack>
                         <MudStack Spacing="1" Style="flex:1; min-width:14rem">
                             <MudText Typo="Typo.h6">@(string.IsNullOrWhiteSpace(day.Title) ? "Game day" : day.Title)</MudText>
-                            <MudText Typo="Typo.caption"><PlaceLine VenueId="day.VenueId" Venue="day.Venue" Address="day.Address" /></MudText>
+                            <MudText Typo="Typo.caption"><PlaceLine VenueId="day.VenueId" Venue="@day.Venue" Address="@day.Address" /></MudText>
                             @if (!string.IsNullOrWhiteSpace(day.OnlineLink))
                             {
                                 <MudLink Href="@day.OnlineLink" Target="_blank">Online / Discord</MudLink>

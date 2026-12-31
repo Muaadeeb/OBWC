@@ -20,7 +20,7 @@ else
             <dd>
                 @if (_event.VenueId is Guid)
                 {
-                    <PlaceLine VenueId="_event.VenueId" Venue="_event.Venue" Address="_event.Address" />
+                    <PlaceLine VenueId="_event.VenueId" Venue="@_event.Venue" Address="@_event.Address" />
                     @if (!string.IsNullOrWhiteSpace(_event.LocationNotes))
                     {
                         <text> (@_event.LocationNotes)</text>

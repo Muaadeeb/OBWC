@@ -72,7 +72,7 @@ else
             <MudText Typo="@(Nested ? Typo.subtitle1 : Typo.h6)">@(string.IsNullOrWhiteSpace(Event.Title) ? "Club game" : Event.Title)</MudText>
             @if (!Nested)
             {
-                <MudText Typo="Typo.caption"><PlaceLine VenueId="Event.VenueId" Venue="Event.Venue" Address="Event.Address" /></MudText>
+                <MudText Typo="Typo.caption"><PlaceLine VenueId="Event.VenueId" Venue="@Event.Venue" Address="@Event.Address" /></MudText>
             }
             @if (!string.IsNullOrWhiteSpace(Event.RuleSetName))
             {
