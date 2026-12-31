@@ -44,13 +44,14 @@ else if (!string.IsNullOrEmpty(_error))
              Outlined="true"
              Elevation="0"
              ButtonVariant="Variant.Outlined"
-             MonthCellMinHeight="120"
+             MonthCellMinHeight="168"
              DayStartTime="_dayStart"
              DayItemMinHeight="28">
     <CellTemplate>
         <div class="mud-cal-cell-template @(context.Cancelled ? "cal-item-cancelled" : null)" title="@context.Detail">
             <MudChip T="string" Size="Size.Small" Label="true" Color="@context.ChipColor"
-                     Variant="@(context.Cancelled ? Variant.Outlined : Variant.Filled)" Class="ma-0 cal-chip">@context.Text</MudChip>
+                     Variant="@(context.Cancelled ? Variant.Outlined : Variant.Filled)" Class="ma-0 cal-chip"
+                     title="@context.Detail">@context.Text</MudChip>
         </div>
     </CellTemplate>
 </MudCalendar>

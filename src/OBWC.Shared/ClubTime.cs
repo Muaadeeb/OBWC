@@ -19,11 +19,19 @@ public static class ClubTime
     public static DateTimeOffset ToClub(DateTimeOffset instant) =>
         TimeZoneInfo.ConvertTime(instant, Resolved);
 
-    public static string FormatDate(DateTimeOffset instant) =>
+    /// <summary>Short club date, for tight spaces such as compact lists.</summary>
+    public static string FormatShortDate(DateTimeOffset instant) =>
         ToClub(instant).ToString("ddd d MMM yyyy", CultureInfo.InvariantCulture);
+
+    /// <summary>Default public date. Same helper as <see cref="FormatLongDate"/>.</summary>
+    public static string FormatDate(DateTimeOffset instant) => FormatLongDate(instant);
 
     public static string FormatLongDate(DateTimeOffset instant) =>
         ToClub(instant).ToString("dddd, MMMM d, yyyy", CultureInfo.InvariantCulture);
+
+    /// <summary>True when the club-local calendar date is before today in America/Chicago.</summary>
+    public static bool IsBeforeClubToday(DateTimeOffset instant) =>
+        ToClub(instant).Date < ClubToday();
 
     public static string FormatTime(DateTimeOffset instant) =>
         $"{ToClub(instant).ToString("h:mm tt", CultureInfo.InvariantCulture)} {Label}";

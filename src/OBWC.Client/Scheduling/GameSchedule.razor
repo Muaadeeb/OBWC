@@ -172,10 +172,10 @@ else
         {
             if (row.Day is GameDayDto day)
             {
-                <div id="@ScheduleLinks.DayElement(day.Id)" class="@DayFocusClass(day.Id)">
-                <MudPaper Class="pa-3" Outlined="true" Style="@(day.IsCancelled ? "opacity:.75" : day.IsPublished ? null : "border-style:dashed")">
+                <div id="@ScheduleLinks.DayElement(day.Id)" class="@DayFocusClass(day)">
+                <MudPaper Class="@DayPaperClass(day)" Outlined="true" Style="@(day.IsCancelled ? "opacity:.75" : day.IsPublished ? null : "border-style:dashed")">
                     <MudStack Row="true" AlignItems="AlignItems.Start" Class="flex-wrap">
-                        <MudStack Spacing="0" Style="min-width:10rem">
+                        <MudStack Spacing="0" Style="min-width:16rem">
                             <MudText Typo="Typo.subtitle1"><strong>@ClubTime.FormatDate(day.ScheduledAt)</strong></MudText>
                             <MudText Typo="Typo.body2">@ClubTime.FormatTimeRange(day.ScheduledAt, day.EndsAt)</MudText>
                             <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Class="fit-chip">Game day</MudChip>
@@ -290,8 +290,16 @@ else
     private string FocusMissingText =>
         FocusGameId is not null ? "That game is not on this schedule." : "That game day is not on this schedule.";
 
-    private string DayFocusClass(Guid id) =>
-        FocusDayId == id && FocusGameId is null ? "schedule-focus mb-2" : "mb-2";
+    private string DayFocusClass(GameDayDto day)
+    {
+        var classes = FocusDayId == day.Id && FocusGameId is null ? "schedule-focus mb-2" : "mb-2";
+        if (ClubTime.IsBeforeClubToday(day.ScheduledAt))
+            classes += " schedule-past";
+        return classes;
+    }
+
+    private static string DayPaperClass(GameDayDto day) =>
+        ClubTime.IsBeforeClubToday(day.ScheduledAt) ? "pa-3 schedule-past" : "pa-3";
     private List<CalendarEventDto> _events = [];
     private List<GameDayDto> _days = [];
     private List<RuleSetDto> _ruleSets = [];

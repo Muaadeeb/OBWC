@@ -1,4 +1,4 @@
-<div id="@ScheduleLinks.GameElement(Event.Id)" class="@(Focused ? "schedule-focus" : null)">
+<div id="@ScheduleLinks.GameElement(Event.Id)" class="@CardClass">
 @if (Nested)
 {
     <MudExpansionPanels Class="@NestedClass" Elevation="0">
@@ -40,7 +40,7 @@
 }
 else
 {
-    <MudPaper Class="pa-3 mb-2" Outlined="true" Style="@PaperStyle">
+    <MudPaper Class="@PaperClass" Outlined="true" Style="@PaperStyle">
         @CardBody
     </MudPaper>
 }
@@ -48,7 +48,7 @@ else
 
 @code {
     private RenderFragment CardBody => @<MudStack Row="true" AlignItems="AlignItems.Start" Class="flex-wrap">
-        <MudStack Spacing="0" Style="min-width:10rem">
+        <MudStack Spacing="0" Style="min-width:16rem">
             @if (!Nested)
             {
                 <MudText Typo="Typo.subtitle1"><strong>@ClubTime.FormatDate(Event.ScheduledAt)</strong></MudText>
@@ -219,6 +219,21 @@ else
         && Event.ScheduledAt == start
         && Event.EndsAt == end;
 
+    private bool IsPastDate => ClubTime.IsBeforeClubToday(Event.ScheduledAt);
+
+    private string? CardClass
+    {
+        get
+        {
+            var classes = Focused ? "schedule-focus" : null;
+            if (IsPastDate)
+                classes = string.IsNullOrEmpty(classes) ? "schedule-past" : classes + " schedule-past";
+            return classes;
+        }
+    }
+
+    private string PaperClass => IsPastDate ? "pa-3 mb-2 schedule-past" : "pa-3 mb-2";
+
     private string? PaperStyle => Event.IsCancelled ? "opacity:.75" : Event.IsPublished ? null : "border-style:dashed";
 
     private string NestedClass
@@ -230,6 +245,8 @@ else
                 classes += " game-day-game-cancelled";
             if (!Event.IsPublished)
                 classes += " game-day-game-draft";
+            if (IsPastDate)
+                classes += " schedule-past";
             return classes;
         }
     }
