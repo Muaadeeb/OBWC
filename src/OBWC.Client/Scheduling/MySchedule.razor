@@ -39,7 +39,7 @@ else
                     @if (ev.IsCancelled) { <MudChip T="string" Size="Size.Small" Color="Color.Error" Class="fit-chip">Cancelled</MudChip> }
                     @if (!string.IsNullOrWhiteSpace(ev.Venue) || !string.IsNullOrWhiteSpace(ev.Address))
                     {
-                        <MudText Typo="Typo.caption"><PlaceLine VenueId="ev.VenueId" Venue="ev.Venue" Address="ev.Address" /></MudText>
+                        <MudText Typo="Typo.caption"><PlaceLine VenueId="ev.VenueId" Venue="@ev.Venue" Address="@ev.Address" /></MudText>
                     }
                     <MudChip T="string" Size="Size.Small" Class="fit-chip" Color="@(ev.MyRsvp switch { SessionRsvpStatus.Going => Color.Success, SessionRsvpStatus.Waitlist => Color.Info, SessionRsvpStatus.Maybe => Color.Warning, _ => Color.Default })">
                         @ev.MyRsvp
